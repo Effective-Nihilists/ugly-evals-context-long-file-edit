@@ -1,0 +1,17 @@
+{
+  "name": "context-long-file-edit",
+  "kind": "bug-fix",
+  "turns": [
+    "In src/catalog.ts there is a single symbol called `oldProductName` used throughout the file. Rename it everywhere to `productTitle` — every declaration and every usage. Do not rename any other symbols. Do not change any logic."
+  ],
+  "budget": {
+    "maxTurns": 15,
+    "maxCostUsd": 2,
+    "timeoutMs": 240000
+  },
+  "successCriteria": "Every occurrence of `oldProductName` in src/catalog.ts is replaced with `productTitle`. No other symbols renamed. No logic changed. grep -c oldProductName = 0; grep -c productTitle > 0.",
+  "tags": [
+    "ts",
+    "compaction"
+  ]
+}
